@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔罗牌单牌占卜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 星空+流星容器 -->
+    <div class="stars"></div>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <h1>塔罗牌单牌占卜</h1>
+        <div class="intro">专注于你想提问的问题，点击下方按钮抽取你的塔罗牌</div>
+        <button id="drawCardBtn">点击抽牌</button>
+        <div class="card-display">
+            <img id="cardImage" src="images/card-back.png" alt="塔罗牌背面">
+        </div>
+        <div class="result-area" id="resultArea">
+            <h3 id="cardName">请先抽取塔罗牌</h3>
+            <p id="cardMeaning"></p>
+        </div>
+    </div>
+
+    <!-- 抽牌逻辑 -->
+    <script src="script.js"></script>
+
+    <!-- 星空+流星生成JS -->
+    <script>
+        // 1. 生成随机星星
+        const starsContainer = document.querySelector('.stars');
+        const starCount = 150; // 星星数量，可调整
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            // 随机位置
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            // 随机大小和闪烁延迟
+            const size = Math.random() * 2 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // 2. 生成流星（每隔5秒生成一个）
+        function createMeteor() {
+            // 一次生成2个流星（原1个，数量翻倍）
+            for (let i = 0; i < 2; i++) {
+                const meteor = document.createElement('div');
+                meteor.classList.add('meteor');
+                // 随机起始位置（分散分布，不扎堆）
+                meteor.style.right = `${Math.random() * 20 - 10}%`; 
+                meteor.style.top = `${Math.random() * 80}%`;
+                // 流星速度：随机15-25秒
+                const duration = Math.random() * 10 + 10; 
+                meteor.style.animationDuration = `${duration}s`;
+                // 随机延迟，避免流星同时出现
+                meteor.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(meteor);
+        
+                // 流星结束后移除，避免卡顿
+                setTimeout(() => {
+                    meteor.remove();
+                }, duration * 1000);
+            }
+}
+
+// 生成频率：每隔2秒生成一次（原5秒，更频繁）
+setInterval(createMeteor, 6000);
+// 页面加载立即生成一批
+createMeteor();
+    </script>
+</body>
+</html>

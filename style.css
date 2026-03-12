@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "微软雅黑", sans-serif;
+}
+
+/* 核心：星空+流星背景 */
+body {
+     /* 核心：星云背景+星空特效叠加 */
+    background: #1a1226 url("images/nebula-bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    background-blend-mode: overlay;
+    color: #e0d6ff; /* 浅紫白文字，适配星空 */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 星星背景容器 */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 普通星星 */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #e0d6ff;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: twinkle 3s infinite alternate;
+}
+
+/* 流星样式 */
+.meteor {
+    position: absolute;
+    top: -10px;
+    width: 200px;
+    height: 1.5px;
+    background: linear-gradient(90deg, #ffffff, #a892ff, transparent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: meteor 15s linear infinite;
+}
+
+/* 星星闪烁动画 */
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* 流星划过动画 */
+@keyframes meteor {
+    0% {
+        transform: rotate(-30deg) translateX(0); 
+        opacity: 0;
+    }
+    10% {
+        opacity: 1; /* 流星出现 */
+    }
+    100% {
+        transform: rotate(-30deg) translateX(-1500px); 
+        opacity: 0; /* 流星消失 */
+    }
+}
+
+/* 主容器：半透明毛玻璃质感 */
+.container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    background: rgba(26, 18, 38, 0.85); /* 深紫半透明 */
+    backdrop-filter: blur(8px);
+    padding: 40px 25px;
+    border-radius: 18px;
+    border: 1px solid rgba(224, 214, 255, 0.2); /* 浅紫边框 */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #e0d6ff;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.intro {
+    font-size: 1.1rem;
+    color: #c1b3ff;
+    margin-bottom: 30px;
+}
+
+/* 抽牌按钮 */
+#drawCardBtn {
+    background: #6b4899;
+    color: white;
+    border: none;
+    padding: 14px 38px;
+    font-size: 1.15rem;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 35px;
+    transition: 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#drawCardBtn:hover {
+    background: #5a3b82;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+#drawCardBtn:disabled {
+    background: #8a70a8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 牌面 */
+#cardImage {
+    width: 240px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+/* 结果区 */
+.result-area {
+    background: rgba(40, 28, 58, 0.6); /* 深紫半透明 */
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(224, 214, 255, 0.1);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#cardName {
+    color: #e0d6ff;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+#cardMeaning {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: #c1b3ff;
+}
+
+/* 手机适配 */
+@media (max-width: 480px) {
+    #cardImage {
+        width: 200px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .container {
+        padding: 30px 20px;
+    }
+}
